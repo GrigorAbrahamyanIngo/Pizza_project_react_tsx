@@ -1,24 +1,34 @@
-import React from 'react';
-import logo from './logo.svg';
+import React, {FC, useState} from 'react';
 import './App.css';
+import AddPizzaForm from "./components/AddPizzaForm";
+import DisplayPizza from "./components/DisplayPizza";
+import SinglePizza from "./components/SinglePizza";
 
-function App() {
+
+type  Pizza = {
+  id: number,
+  title: string,
+  price: number,
+  img: string,
+}
+
+const  App: FC  = ()=>  {
+
+  const [pizzasList, setPizzasList] = useState<Pizza[]>([]);
+
+  const addPizza = (newPizza: Pizza) => {
+    setPizzasList([...pizzasList, newPizza]);
+  }
+
+  console.log(pizzasList)
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <div className='wrapper'>
+        <span className='heading'> Our Pizzas</span>
+        <AddPizzaForm  addPizza={addPizza} />
+        <DisplayPizza  pizzasList={pizzasList}/>
+      </div>
     </div>
   );
 }
